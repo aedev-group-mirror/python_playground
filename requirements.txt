@@ -1,1 +1,6 @@
 # runtime dependencies of the python_playground project
+ae_base
+ae_updater
+nameisok
+packaging
+requests

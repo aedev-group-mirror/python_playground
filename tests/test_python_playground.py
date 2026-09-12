@@ -1,39 +1,23 @@
-# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.tpl_project V0.3.32
-# pylint: disable=invalid-name
-""" default integration and unit tests for new app/namespace-root/aedev-template/... projects.
+""" unit tests """
+from ae.base import round_traditional
 
-remove the outsourced marker in the first line of this test module if you want to add more specialized tests. you then
-want also to remove ``main_imp_name`` and to replace importlib.import_module (only there to prevent syntax errors in
-this template) with an import statement.
-"""
-import importlib
-import os
-
-from ae.base import TESTS_FOLDER, module_attr                               # type: ignore
-
-
-main_imp_name = "main"
-main_module = importlib.import_module(main_imp_name)
+from python_playground import __version__ as pkg_version
 
 
 def test_version():
-    """ test existence of project package version. """
-    # noinspection PyUnresolvedReferences
-    pkg_version = main_module.__version__
     assert pkg_version
-    assert isinstance(pkg_version, str)
-    assert pkg_version.count(".") == 2
-    assert pkg_version == module_attr(main_imp_name, '__version__')
 
 
-def test_docstring():
-    """ test existence of project package docstring. """
-    pkg_docstring = main_module.__doc__
-    assert pkg_docstring
-    assert isinstance(pkg_docstring, str)
-    assert pkg_docstring == module_attr(main_imp_name, '__doc__')
+class TestLanguage:
+    def test_rounding(self):
+        assert round(1.5) == 2
+        assert round_traditional(1.5) == 2
 
+        assert round(0.075, 2) == 0.07
+        assert round_traditional(0.075, 2) == 0.08
 
-def test_tests_folder_exists():
-    """ test existence of tests folder. """
-    assert os.path.isdir(TESTS_FOLDER)
+    def test_startswith_with_empty_tuple_results_in_false(self):
+        assert "any string".startswith("") is True
+        assert "any string".startswith(("", )) is True
+        # needed by aedev_project_manager.utils.package_code_files()/.import_dependencies()
+        assert "any string".startswith(()) is False

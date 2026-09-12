@@ -1,9 +1,9 @@
 
 ..
-    THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.tpl_project V0.3.32
+    THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.project_tpls v0.3.102
 
 python_playground documentation
-################################
+###############################
 
 welcome to the documentation of the python_playground project.
 
@@ -11,13 +11,14 @@ welcome to the documentation of the python_playground project.
 .. include:: features_and_examples.rst
 
 
-code maintenance guidelines
-***************************
+code and maintenance guidelines
+*******************************
 
 
-portions code requirements
-==========================
+project code guidelines
+=======================
 
+    * open source
     * pure python
     * fully typed (:pep:`526`)
     * fully :ref:`documented <-portions>`
@@ -47,10 +48,12 @@ main module
 
 
 
+
+
 indices and tables
 ******************
 
 * :ref:`genindex`
 * :ref:`modindex`
 * :ref:`search`
-* `portion repositories at gitlab.com <https://gitlab.com/AndiEcker>`_
+* `portion repositories at gitlab.com <https://gitlab.com/aedev-group>`_
