@@ -12,9 +12,17 @@ The same inspection warning is shown for the following code examples at the walr
         touch_pos = ini_touch.pos
 
 """
+import os
+from typing import Any
 
-# ini_touch cannot be None within the if block of the following code example, but PyCharm is showing the
-# inspection "Cannot find reference 'grab' in 'None'"  for .grab() and .pos::
+
+def fun_with_str_arg(arg: str) -> None:
+    print(arg)
+
+
+fun_with_str_arg(os.path.join(os.path.join("..", "tst"), "test.py"))
+
+
 kwargs = {'any': "any"}
 if ini_touch := kwargs.pop('touch_event', None):
     ini_touch.grab()
@@ -23,3 +31,19 @@ if ini_touch := kwargs.pop('touch_event', None):
 # PEP 8: E225 missing whitespace around operator
 # PEP 8: E231 missing whitespace after ':'
 # PEP 8: E701 multiple statements on one line (colon)
+
+
+class AnyClass:
+    attr = None
+
+
+# item_val cannot be None within the if block of the following code example, but PyCharm is showing the
+# inspection "Cannot find reference 'grab' in 'None'"  for .grab() and .pos::
+typed_dict: dict[str, AnyClass | None] = {'any': AnyClass()}
+if item_val := typed_dict.get('xxx', None):
+    item_val.method()
+    touch_pos = item_val.attr
+typed_dict = {'any': None}
+if item_val := typed_dict.get('xxx', None):
+    item_val.method()
+    touch_pos = item_val.attr
