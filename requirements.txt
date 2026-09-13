@@ -1,6 +1,12 @@
 # runtime dependencies of the python_playground project
 ae_base
+ae_system
 ae_updater
+ae_core
+ae_console
+ae_sys_core
+aedev_base
+aedev_project_vars
 nameisok
 packaging
 requests

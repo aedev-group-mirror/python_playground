@@ -63,7 +63,13 @@ setup_kwargs: dict[str, Any] = {
     },
     'install_requires': [
         'ae_base',
+        'ae_system',
         'ae_updater',
+        'ae_core',
+        'ae_console',
+        'ae_sys_core',
+        'aedev_base',
+        'aedev_project_vars',
         'nameisok',
         'packaging',
         'requests',
@@ -82,12 +88,12 @@ setup_kwargs: dict[str, Any] = {
         '': [
             'ae_updater_moves/FStringEvalSuggestions.txt',
             'ae_updater_moves/python_playground.ini',
-            'docs/conf.py',
             'docs/features_and_examples.rst',
-            'docs/index.rst',
             'docs/Makefile',
-            'docs/requirements.txt',
             'docs/build_docs.sh',
+            'docs/conf.py',
+            'docs/index.rst',
+            'docs/requirements.txt',
             'img/app_icon.jpg',
             'loc/de/Msg.txt',
             'loc/en/Msg.txt',
@@ -103,7 +109,7 @@ setup_kwargs: dict[str, Any] = {
     },
     'python_requires': '>=3.12',
     'url': 'https://gitlab.com/aedev-group/python_playground',
-    'version': '0.3.1',
+    'version': '0.3.2',
     'zip_safe': False,
 }
 
