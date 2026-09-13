@@ -7,6 +7,8 @@ import timeit
 import random
 import string
 
+from ae.base import list_find
+
 
 STR_ITEM_TO_FIND = "___STDERR_BEGIN___"
 
@@ -64,15 +66,16 @@ def test_correctness():
 def test_performance(n=100_000, repeat=5, number=50):
     scenarios = {
         "item_to_find at begin":  _make_lines(n, item_to_find_pos=0),
-        "item_to_find in middle": _make_lines(n, item_to_find_pos=n // 2),
+        "item_to_find middle": _make_lines(n, item_to_find_pos=n // 2),
         "item_to_find at end":    _make_lines(n, item_to_find_pos=n - 1),
         "no item_to_find":       _make_lines(n, item_to_find_pos=None),
     }
 
     print(f"\nperformance-test w/ n={n} items, {repeat}x{number} times\n")
-    header = (f"{'szenario':<22}{'next()+enumerate':>20}"
-              f"{'list.index-try':>16}{'speedup':>10}"
-              f"{'list.index-if ':>16}{'speedup':>10}")
+    header = (f"{'szenario':<21}{'next()+enumerate':>21}"
+              f"{'list.index-try':>15}{'speedup':>9}"
+              f"{'list.index-if ':>15}{'speedup':>9}"
+              f"{'ae.base-var   ':>15}{'speedup':>9}")
     print(header)
     print("-" * len(header))
 
@@ -92,11 +95,15 @@ def test_performance(n=100_000, repeat=5, number=50):
             repeat=repeat, number=number
         )) / number
 
-        speedup1 = t_next / t_index1 if t_index1 > 0 else float("inf")
-        speedup2 = t_next / t_index2 if t_index2 > 0 else float("inf")
-        print(f"{name:<22}{t_next*1e6:>17.2f}µs"
-              f"{t_index1*1e6:>13.2f}µs{speedup1:>9.2f}x"
-              f"{t_index2*1e6:>13.2f}µs{speedup2:>9.2f}x")
+        t_index3 = min(timeit.repeat(
+            lambda: list_find(lines, STR_ITEM_TO_FIND),
+            repeat=repeat, number=number
+        )) / number
+
+        print(f"{name:<21}{t_next*1e6:>19.2f}µs"
+              f"{t_index1*1e6:>13.2f}µs{t_next / t_index1 if t_index1 > 0 else float("inf"):>9.2f}"
+              f"{t_index2*1e6:>13.2f}µs{t_next / t_index2 if t_index2 > 0 else float("inf"):>9.2f}"
+              f"{t_index3*1e6:>13.2f}µs{t_next / t_index3 if t_index3 > 0 else float("inf"):>9.2f}")
 
 
 if __name__ == "__main__":
