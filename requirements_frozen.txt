@@ -1,0 +1,13 @@
+# runtime dependencies of the python_playground project
+nameisok==0.1.8
+packaging==26.4
+requests==2.34.2
+ae_base==0.4.98
+# indirect/local imports by functions in conftest.py
+# ae_system
+# ae_updater
+# ae_core
+# ae_console
+# ae_sys_core
+# aedev_base
+# aedev_project_vars

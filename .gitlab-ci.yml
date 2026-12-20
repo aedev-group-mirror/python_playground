@@ -1,4 +1,4 @@
-# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.project_tpls v0.3.102
+# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.project_tpls v0.4.110
 image: python:3.12
  
  
@@ -22,10 +22,10 @@ integrity:                      # run integrity tests
     - pip install --upgrade pip pipx setuptools
     - pip --version
     - >
-      pip install --upgrade --force-reinstall --uploaded-prior-to=P9D
-      nameisok
-      packaging
-      requests
+      pip install --upgrade --force-reinstall --uploaded-prior-to=P3D
+      nameisok==0.1.8
+      packaging==26.4
+      requests==2.34.2
       anybadge
       flake8
       mypy
@@ -36,14 +36,7 @@ integrity:                      # run integrity tests
       types-setuptools
     - >
       pip install --upgrade --force-reinstall 
-      ae_base
-      ae_system
-      ae_updater
-      ae_core
-      ae_console
-      ae_sys_core
-      aedev_base
-      aedev_project_vars
+      ae_base==0.4.98
   script:
     - pipx run --spec aedev_project_manager project-manager -v check-integrity
     - |

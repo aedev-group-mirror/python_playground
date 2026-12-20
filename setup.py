@@ -1,4 +1,4 @@
-# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.project_tpls v0.3.102
+# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.project_tpls v0.4.110
 """ setup of python_playground playground: main project code file.. """
 import pathlib
 import sys
@@ -24,13 +24,9 @@ setup_kwargs: dict[str, Any] = {
     'description': 'python_playground playground: main project code file.',
     'extras_require': {
         'dev': [
-            'aedev_project_tpls',
-            'sphinx',
-            'sphinx_rtd_theme',
-            'sphinx_autodoc_typehints',
-            'sphinx_paramlinks',
-            'aedev_project_tpls',
+            'ae_base',
             'aedev_base',
+            'aedev_project_tpls',
             'aedev_project_vars',
             'anybadge',
             'flake8',
@@ -38,8 +34,12 @@ setup_kwargs: dict[str, Any] = {
             'pylint',
             'pytest',
             'pytest-cov',
-            'typing',
+            'sphinx',
+            'sphinx_autodoc_typehints',
+            'sphinx_paramlinks',
+            'sphinx_rtd_theme',
             'types-setuptools',
+            'typing',
         ],
         'docs': [
             'sphinx',
@@ -47,6 +47,7 @@ setup_kwargs: dict[str, Any] = {
             'sphinx_autodoc_typehints',
             'sphinx_paramlinks',
             'aedev_project_tpls',
+            'ae_base',
             'aedev_base',
             'aedev_project_vars',
         ],
@@ -62,17 +63,10 @@ setup_kwargs: dict[str, Any] = {
         ],
     },
     'install_requires': [
-        'ae_base',
-        'ae_system',
-        'ae_updater',
-        'ae_core',
-        'ae_console',
-        'ae_sys_core',
-        'aedev_base',
-        'aedev_project_vars',
-        'nameisok',
-        'packaging',
-        'requests',
+        'nameisok==0.1.8',
+        'packaging==26.4',
+        'requests==2.34.2',
+        'ae_base==0.4.98',
     ],
     'keywords': [
         'configuration',
@@ -94,6 +88,7 @@ setup_kwargs: dict[str, Any] = {
             'docs/conf.py',
             'docs/index.rst',
             'docs/requirements.txt',
+            'docs/code-conventions.rst',
             'img/app_icon.jpg',
             'loc/de/Msg.txt',
             'loc/en/Msg.txt',
@@ -109,10 +104,10 @@ setup_kwargs: dict[str, Any] = {
     },
     'python_requires': '>=3.12',
     'url': 'https://gitlab.com/aedev-group/python_playground',
-    'version': '0.3.2',
+    'version': '0.3.3',
     'zip_safe': False,
 }
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     setuptools.setup(**setup_kwargs)
     ...

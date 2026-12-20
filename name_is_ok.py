@@ -50,7 +50,7 @@ def fetch_all_project_names() -> list[str]:
         if resp.headers.get("Content-Encoding") == "gzip":
             raw = gzip.decompress(raw)
 
-    html = raw.decode("utf-8", errors="ignore")
+    html = raw.decode('utf-8', errors="ignore")
 
     # Extract anchor text: <a href="...">project-name</a>
     names = re.findall(r">([^<]+)</a>", html)

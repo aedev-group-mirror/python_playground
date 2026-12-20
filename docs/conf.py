@@ -1,54 +1,15 @@
-# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.project_tpls v0.3.102
-"""
-configuration file for the Sphinx documentation builder
-=======================================================
-
-this file only contains a selection of the most common options. for a full list see the documentation at
-`https://www.sphinx-doc.org/en/master/config`__.
-
-recommended section header underlines (see also `https://devguide.python.org/documentation/markup/#sections`__ and
-`https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html#sections`__):
-
-    # with over-line, for parts
-    * with over-line, for chapters
-    =, for sections
-    -, for subsections
-    ^, for sub-subsections
-    _, for paragraphs (changed because the double-high-comma cannot be used in docstrings).
-
-
-ReadTheDocs Server Infrastructure Configuration
-===============================================
-
-configure on the ReadTheDocs server (`https://readthedocs.org/dashboard/python_playground/advanced`__)
-in the Admin area the following default settings:
-
-    * Settings/Programming Language: **Python**
-    * Advanced Settings/Global settings/Default branch: **develop**
-    * Advanced Settings/Default settings/Requirements file: **docs/requirements.txt**
-    * Advanced Settings/Default settings/Install Project: **check**
-    * Advanced Settings/Default settings/Use system packages: **check**
-
-.. note::
-    use .readthedocs.yaml to get more actual versions of Python (>3.7 see https://blog.readthedocs.com/default-python-3)
-    and Sphinx (>1.8).
-
-"""
+# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.project_tpls v0.4.110
+""" configuration file for the Sphinx ReadTheDocs/RTD HTML documentation builder """
 import os
 import sys
+from typing import cast, Any
 
-# found at https://github.com/readthedocs/sphinx_rtd_theme - not needed
-# import sphinx_rtd_theme
-
-from typing import Any
-
-
+from ae.base import os_path_dirname                                 # type: ignore
 from aedev.base import PROJECT_VERSION_SEP                          # type: ignore
 from aedev.project_vars import ProjectDevVars                       # type: ignore
 
 # add project root path, above of this file (conf.py) and the docs folder, to sys.path
-# noinspection PyTypeChecker
-project_path = os.path.dirname(os.path.dirname(__file__))
+project_path = os_path_dirname(os_path_dirname(cast(str, __file__)))
 sys.path.insert(0, project_path)
 
 
@@ -57,6 +18,8 @@ root_pdv = ProjectDevVars(project_path=project_path)
 author = root_pdv['STK_AUTHOR']
 # copyright = str(datetime.datetime.now().year) + ", " + author
 docs_requires = root_pdv.pdv_val('docs_requires')
+# language = "en"       # default, also explicitly specified in build_docs.sh in build command option: -D language=en
+locale_dirs = []        # disable docs build warning "... locales/en/LC_MESSAGES does not exist"
 project = root_pdv['project_desc']
 repo_name = root_pdv['project_name']
 version = root_pdv['project_version']
@@ -110,18 +73,22 @@ numfig = True                       # pylint: disable=invalid-name
 # add any paths that contain templates here, relative to this directory.
 # templates_path = ['_templates', '_templates/autosummary']
 
-# list of patterns, relative to source directory, that match files and directories to ignore when looking for source
-# files. this pattern also affects html_static_path and html_extra_path.
+# list of patterns, relative to source directory, that match included files and directories to ignore when looking for
+# source files. this pattern also affects html_static_path and html_extra_path.
+# w/o "features_and_examples*.rst" or 'man' + "/**/*.rst" because they are included via toctree.
 # exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
-exclude_patterns = ["features_and_examples.rst"]
 
 # example configuration for intersphinx: refer to the Python standard library
 # - found at https://www.mankier.com/1/sphinx-all and https://github.com/traverseda/pycraft/blob/master/docs/conf.py.
 intersphinx_mapping = dict(
-    python=('https://docs.python.org/' + '.'.join(map(str, sys.version_info[0:2])), None),
-    kivy=("https://kivy.org/doc/stable/", None),
     ae=("https://ae.readthedocs.io/en/latest/", None),
     aedev=("https://aedev.readthedocs.io/en/latest/", None),
+    enaml=("https://docs.enthought.com/enaml/", None),
+    kivy=("https://kivy.org/doc/stable/", None),
+    packaging=("https://packaging.pypa.io/en/latest/", None),
+    python=("https://docs.python.org/" + ".".join(map(str, sys.version_info[0:2])), None),
+    requests=("https://requests.readthedocs.io/en/latest/", None),
+    toga=("https://toga.beeware.org/en/latest/", None),
 )
 
 # -- options for HTML output -------------------------------------------------
@@ -156,14 +123,15 @@ elif html_theme == 'sphinx_rtd_theme':
     html_theme_options = dict(
         # display_version=True,   # this setting is no longer supported by this theme
         # gitlab_url=f"https://gitlab.com/aedev-group/python_playground/docs/index.rst",
-        navigation_depth=-1,
+        navigation_depth=3,         # ==2 section levels; put -1 to disable or 0 to only show document title
+        titles_only=False,
+        collapse_navigation=False,
         prev_next_buttons_location='both',
         sticky_navigation=True,
         # removed in V 0.1.68: style_external_links=True,
     )
 
-# prevent RTD build fail with 'contents.rst not found' error
-# .. see https://github.com/readthedocs/readthedocs.org/issues/2569
+# prevent RTD build fail error 'contents.rst not found' - see https://github.com/readthedocs/readthedocs.org/issues/2569
 master_doc = 'index'    # pylint: disable=invalid-name # Sphinx default is 'index', whereas RTD default is 'contents'
 
 
