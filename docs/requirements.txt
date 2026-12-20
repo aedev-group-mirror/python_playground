@@ -1,10 +1,11 @@
-# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.project_tpls v0.3.102
+# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.project_tpls v0.4.110
 # Sphinx/RTD docs building requirements
 sphinx
 sphinx_rtd_theme
 sphinx_autodoc_typehints
 sphinx_paramlinks
 -r ../dev_requirements.txt
-# docs/conf.py is importing aedev.base and aedev.project_vars
+# docs/conf.py is importing ae.base, aedev.base and aedev.project_vars
+ae_base
 aedev_base
 aedev_project_vars

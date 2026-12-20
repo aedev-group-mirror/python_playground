@@ -5,7 +5,7 @@ Ermittelt cooldown-konform sowohl:
   b) gewünschte, aber noch gar nicht installierte Pakete ("not_installed"),
 im selben Durchlauf über `pip install --dry-run --report -`.
 
-Hintergrund: `pip list --outdated --uploaded-prior-to= ...` ignoriert den
+Hintergrund: `pip list --outdated --uploaded-prior-to=P3D` ignoriert den
 Cooldown-Filter bei der Latest-Ermittlung (siehe pip issue #14189). Dieses
 Skript umgeht das, indem es ausschließlich den nachweislich korrekt
 funktionierenden Codepfad von `pip install --dry-run` nutzt.

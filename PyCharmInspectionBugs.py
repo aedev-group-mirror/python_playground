@@ -20,7 +20,7 @@ def fun_with_str_arg(arg: str) -> None:
     print(arg)
 
 
-fun_with_str_arg(os.path.join(os.path.join("..", "tst"), "test.py"))
+fun_with_str_arg(os.path.join(os.path.join("..", "tst"), "test" + '.py'))
 
 
 kwargs = {'any': "any"}
